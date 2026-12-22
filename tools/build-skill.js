@@ -135,6 +135,10 @@ function zipArchive(stagePath, outFile, cwdDir) {
 }
 
 function syncToTargetLocation(targetDir) {
+  if (fs.existsSync(targetDir) && fs.lstatSync(targetDir).isSymbolicLink()) {
+    log(`skipping active NTFS Junction -> SSOT: ${targetDir}`);
+    return;
+  }
   log(`synchronizing to target location: ${targetDir}`);
   rmrf(targetDir);
   fs.mkdirSync(targetDir, { recursive: true });
